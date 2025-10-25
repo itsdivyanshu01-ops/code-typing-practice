@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Python Typing Practice</title>
+</head>
+<body>
+  <h1>Python Typing Practice</h1>
+  <pre id="code">
+def greet(name):
+    print("Hello, " + name)
+  </pre>
+
+  <textarea id="input" rows="10" cols="50" placeholder="Start typing here..."></textarea>
+  <br><br>
+  <button onclick="checkTyping()">Submit</button>
+
+  <div id="result"></div>
+
+  <script>
+    function checkTyping() {
+      const original = document.getElementById("code").innerText;
+      const typed = document.getElementById("input").value;
+      let correct = 0;
+      for (let i = 0; i < typed.length; i++) {
+        if (typed[i] === original[i]) correct++;
+      }
+      const accuracy = ((correct / original.length) * 100).toFixed(2);
+      document.getElementById("result").innerText = "Accuracy: " + accuracy + "%";
+    }
+  </script>
+</body>
+</html>
